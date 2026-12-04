@@ -39,6 +39,187 @@ window.IT_DATA = {
     }
   ],
 
+  theoryBank: [
+    {
+      id: "t1",
+      tag: "Unit 1 · Repeated 2024 & 2025!",
+      q: "What is Permanent Account Number (PAN)? State six transactions where quoting PAN is mandatory.",
+      regime: "BOTH",
+      intro: "A Permanent Account Number (PAN) is a unique 10-character alphanumeric identifier allotted by the Income Tax Department to every taxpayer. Under the Income-tax Act, 2025, it links all financial transactions of a person across banks, investments, and tax filings to curb tax evasion.",
+      body: [
+        "<strong>Opening a Bank / Demat Account:</strong> Mandatory when opening any bank account (other than a Basic Savings Bank Deposit Account) or a demat account.",
+        "<strong>Cash Deposit > ₹50,000:</strong> Mandatory for cash deposits exceeding ₹50,000 in a bank in a single day.",
+        "<strong>Immovable Property > ₹10,00,000:</strong> Required for sale or purchase of any land or building exceeding ₹10 lakh (or Stamp Duty Value > ₹10 lakh).",
+        "<strong>Motor Vehicle Purchase/Sale:</strong> Mandatory for buying or selling any motor vehicle (other than a two-wheeler).",
+        "<strong>Fixed Deposit (FD) > ₹50,000:</strong> Required for time deposits exceeding ₹50,000 (or ₹5 lakh aggregate in a Tax Year) with a bank or post office.",
+        "<strong>Shares / Mutual Funds / Travel > ₹50,000:</strong> Mandatory for purchasing mutual fund units/debentures/shares > ₹50,000 or cash payment > ₹50,000 for hotel bills or foreign travel."
+      ],
+      conclusion: "Thus, PAN acts as the backbone of India's direct tax tracking system, ensuring transparency in high-value transactions under both Old and New Tax Regimes."
+    },
+    {
+      id: "t2",
+      tag: "Unit 1 · 2025 Q1(a) Adapted to 2025 Act",
+      q: "Explain the concept of 'Tax Year' under Section 3 of the Income-tax Act, 2025. State exceptions where income is assessed in the same year.",
+      regime: "BOTH",
+      intro: "Under Section 3 of the Income-tax Act, 2025, the traditional dual terminology of 'Previous Year' and 'Assessment Year' has been replaced by a single unified 12-month period called the 'Tax Year' (1 April to 31 March) to simplify tax compliance.",
+      body: [
+        "<strong>Standard Rule:</strong> Income earned during a Tax Year (1 April – 31 March) is normally assessed and its return is filed after the close of that Tax Year.",
+        "<strong>Newly Set-Up Business:</strong> For a newly set-up business or source of income, the first Tax Year begins on the date of setting up and ends on the following 31st March.",
+        "<strong>Exception 1 — Shipping Business of Non-Resident:</strong> Tax is collected before the ship leaves an Indian port to prevent revenue loss.",
+        "<strong>Exception 2 — Persons Leaving India Permanently:</strong> If an individual is leaving India with no intention of returning, income up to the probable departure date is assessed immediately.",
+        "<strong>Exception 3 — AOP/BOI Formed for a Short Event:</strong> Entities formed for a single event/purpose likely to dissolve in the same Tax Year are taxed immediately.",
+        "<strong>Exception 4 — Transferring Assets to Avoid Tax / Discontinued Business:</strong> If a taxpayer is transferring property to evade tax or discontinuing business, the AO can assess income immediately."
+      ],
+      conclusion: "While the unified 'Tax Year' simplifies regular filing, these accelerated assessment exceptions protect government revenue against taxpayers who may become untraceable."
+    },
+    {
+      id: "t3",
+      tag: "Unit 1 · 2024 Q1(a)",
+      q: "Explain the provisions to determine Residential Status of an Individual under Section 6 of the Income-tax Act, 2025.",
+      regime: "BOTH",
+      intro: "Residential status determines the scope of an individual's taxable income in India under Section 5. Under Section 6 of the Income-tax Act, 2025, it depends strictly on physical stay in India during the Tax Year — not citizenship.",
+      body: [
+        "<strong>Basic Conditions — Sec 6(2) (Any ONE → Resident):</strong> (a) Stay in India ≥ 182 days in the Tax Year, OR (b) Stay ≥ 60 days in the Tax Year AND ≥ 365 days in the 4 preceding Tax Years.",
+        "<strong>Exception 1 (Leaving for Employment / Ship Crew):</strong> Basic Condition 2 is dropped — check ONLY ≥ 182 days.",
+        "<strong>Exception 2 (Visiting Indian Citizen / PIO — Sec 6(5)):</strong> If Indian income ≤ ₹15L → check ONLY ≥ 182 days; if > ₹15L → 60 days becomes 120 days (+ 365 days in 4 yrs → automatically NOR).",
+        "<strong>Deemed Resident — Sec 6(7):</strong> Indian citizen with Indian income > ₹15L who is not liable to tax in any other country is deemed Resident (always NOR) even with 0 days in India.",
+        "<strong>Additional Conditions — Sec 6(13) (BOTH → ROR; else NOR):</strong> Resident in ≥ 2 of 10 preceding Tax Years AND stay ≥ 730 days in 7 preceding Tax Years."
+      ],
+      conclusion: "Based on these tests, an individual is classified as ROR (global income taxed), NOR (Indian + India-controlled business taxed), or NR (Indian income only) under both tax regimes."
+    },
+    {
+      id: "t4",
+      tag: "Unit 1 · 2025 Q2(a)",
+      q: "List down six exempted incomes under the Income-tax Act, 2025 with suitable examples.",
+      regime: "BOTH",
+      intro: "Exempted incomes are receipts that are completely excluded from computing Gross Total Income (unlike Chapter VIII deductions, which are subtracted after computing GTI). They encourage agriculture, savings, and social welfare.",
+      body: [
+        "<strong>1. Agricultural Income in India:</strong> Rent or farming profit from agricultural land situated in India (e.g., ₹4,00,000 earned from growing wheat in Punjab).",
+        "<strong>2. Share of Profit from Partnership Firm / LLP:</strong> Profit share received by a partner is exempt since the firm has already paid tax on it.",
+        "<strong>3. Gifts from Relatives / on Marriage:</strong> Any cash or property received from parents, spouse, siblings, or from anyone on one's wedding (e.g., ₹2,00,000 gifted by father).",
+        "<strong>4. Accumulated Balance of RPF:</strong> Lump-sum RPF payout received on retirement after completing ≥ 5 years of continuous service.",
+        "<strong>5. Retirement Exemptions (Schedule III):</strong> Gratuity (up to ₹20L), Leave Encashment (up to ₹25L), and Commuted Pension (1/3rd or 1/2) within statutory limits.",
+        "<strong>6. Educational Scholarships & PPF Interest:</strong> Scholarships granted to meet education costs (e.g., UGC fellowship) and annual interest credited to a PPF account."
+      ],
+      conclusion: "These six exemptions apply across both Old and New Tax Regimes (whereas allowance exemptions like HRA and Children Education Allowance are restricted to the Old Regime)."
+    },
+    {
+      id: "t5",
+      tag: "Unit 5 · 2025 Q2 OR(a)",
+      q: "Discuss the tax treatment of Gratuity if the employee is NOT covered under the Payment of Gratuity Act, 1972.",
+      regime: "BOTH",
+      intro: "Gratuity is a lump-sum retirement benefit paid by an employer in appreciation of past service. Under the Income-tax Act, 2025 (Section 19 & Schedule III), gratuity received during service is fully taxable, while gratuity at retirement/death enjoys statutory exemption.",
+      body: [
+        "<strong>Government Employees:</strong> 100% exempt from tax with no monetary ceiling.",
+        "<strong>Private Employees (NOT Covered under PGA, 1972):</strong> Exempt amount is the <strong>LEAST</strong> of the following 3 limits:",
+        "<strong>(i) Actual Gratuity Received</strong> at retirement.",
+        "<strong>(ii) Statutory Ceiling:</strong> ₹20,00,000 (lifetime limit across all employers).",
+        "<strong>(iii) Formula Limit:</strong> `1/2 × Average 10-Month Salary × Completed Years of Service`.",
+        "<strong>Key Computation Rules:</strong> (a) <em>Salary</em> = Average of 10 months immediately preceding the month of retirement of Basic + DA (retirement part ONLY) + fixed % turnover commission; (b) <em>Completed Years</em> = strictly <strong>ignore fractions</strong> (e.g., 25 yrs 11 months = 25 years)."
+      ],
+      conclusion: "Any gratuity exceeding the least of these three limits is taxable under the head Salaries. Importantly, this exemption is available identically under both Old and New Tax Regimes."
+    },
+    {
+      id: "t6",
+      tag: "Unit 5 · 2024 Q2(a)",
+      q: "Explain the tax treatment of Leave Salary (Leave Encashment) at the time of retirement under 'Income from Salaries'.",
+      regime: "BOTH",
+      intro: "Leave encashment is cash received by an employee in exchange for unavailed earned leave. While encashment during employment is 100% taxable for all employees, leave salary received at retirement is exempt under the Income-tax Act, 2025.",
+      body: [
+        "<strong>Government Employees (Central/State):</strong> 100% exempt from tax at retirement.",
+        "<strong>Private / Non-Government Employees:</strong> Exempt amount is the <strong>LEAST</strong> of 4 limits: (1) Actual Leave Salary received, (2) Statutory cap of <strong>₹25,00,000</strong>, (3) `10 months × Average 10-Month Salary`, and (4) `Unavailed Leave (in months) × Average 10-Month Salary`.",
+        "<strong>Calculation of Unavailed Leave:</strong> Entitlement is capped at lower of actual leave allowed OR <strong>30 days per completed year</strong> (ignore fraction of a year). Subtract actual leave taken and divide by 30 to convert to months.",
+        "<strong>Meaning of Average 10-Month Salary:</strong> Average of 10 months immediately preceding the <em>date</em> of retirement of Basic + DA (retirement part ONLY) + fixed % turnover commission."
+      ],
+      conclusion: "The excess over the exempt limit is included in Gross Salary. Like gratuity, leave encashment exemption is fully available in both Old and New Tax Regimes."
+    },
+    {
+      id: "t7",
+      tag: "Unit 2 · 2024 Q2 OR(a) & 2025 Q3 OR(a)",
+      q: "Briefly explain the computation of Gross Annual Value (GAV) of a let-out property and the treatment of Unrealized Rent.",
+      regime: "BOTH",
+      intro: "Under Section 21 of the Income-tax Act, 2025, Income from House Property is taxed on the property's inherent earning capacity, starting with Gross Annual Value (GAV) — determined identically under both Old and New Regimes.",
+      body: [
+        "<strong>Step 1 — Expected Rent (ER):</strong> Take the higher of Municipal Value (MV) and Fair Rent (FR), subject to a maximum of Standard Rent (SR).",
+        "<strong>Step 2 — Unrealized Rent (Rule 4):</strong> Rent the tenant defaulted on is deducted from Annual Rent ONLY if Rule 4 conditions are met (tenancy is bona fide, defaulting tenant vacated/steps taken, legal proceedings initiated, tenant occupies no other property of owner).",
+        "<strong>Step 3 — Vacancy Check:</strong> Let `A = 12-Month Rent − Allowed Unrealized Rent`. If `A ≥ ER`, vacancy relief is allowed (`GAV = A − Vacancy Loss`). If `A < ER`, no vacancy relief (`GAV = ER`).",
+        "<strong>Example:</strong> If ER = ₹3,00,000, Annual Rent = ₹3,60,000, Allowed Unrealized Rent = ₹40,000 (`A = ₹3,20,000 ≥ ER`), and 2 months vacant (`₹60,000`) → GAV = `₹3,20,000 − ₹60,000 = ₹2,60,000`.",
+        "<strong>Subsequent Recovery of Unrealized Rent:</strong> If unrealized rent deducted earlier is recovered in a future Tax Year, it is taxed in the year of recovery after deducting a flat <strong>30% standard deduction</strong> (even if the taxpayer no longer owns the house!)."
+      ],
+      conclusion: "Thus, GAV balances fair market value against genuine tenant defaults and vacancies, while ensuring any later recovery does not escape taxation."
+    },
+    {
+      id: "t8",
+      tag: "Unit 2 · 2025 Q5(a)",
+      q: "Explain the provisions relating to Set-Off and Carry Forward of Losses under House Property under both tax regimes (Let-Out & Self-Occupied).",
+      regime: "DIFFERS",
+      intro: "A loss under the head 'Income from House Property' arises when deductions u/s 22 (30% standard deduction + loan interest) exceed NAV. Its set-off and carry-forward treatment differs sharply between the Old and New Tax Regimes.",
+      body: [
+        "<strong>Self-Occupied Property (SOP) — Old Regime:</strong> Loan interest (up to ₹2,00,000 for purchase/construction or ₹30,000 for repairs) creates a loss → can be set off intra-head (unlimited), <strong>inter-head against Salary/PGBP up to ₹2,00,000</strong>, and balance carried forward for <strong>8 Tax Years</strong> (against future HP income only).",
+        "<strong>Self-Occupied Property (SOP) — New Regime (Sec 202):</strong> Loan interest deduction on SOP is <strong>Nil</strong> → no loss can arise (Income/Loss = Nil).",
+        "<strong>Let-Out Property (LOP) — Old Regime:</strong> Full loan interest allowed (no cap) → intra-head set-off unlimited, inter-head set-off up to ₹2,00,000, balance carried forward 8 Tax Years (against future HP income).",
+        "<strong>Let-Out Property (LOP) — New Regime (Sec 202):</strong> Intra-head set-off (against another house) is <strong>allowed</strong>; <strong>inter-head set-off against Salary/PGBP is STRICTLY PROHIBITED</strong>; unabsorbed LOP loss CAN be carried forward for <strong>8 Tax Years</strong> against future HP income only."
+      ],
+      conclusion: "In short, taxpayers with heavy home loan interest on self-occupied houses benefit more from the Old Regime, as the New Regime blocks both SOP interest and inter-head HP loss set-off."
+    },
+    {
+      id: "t9",
+      tag: "Unit 3 · 2025 Q4(a)",
+      q: "Explain the provisions of calculating Depreciation under Section 33 (formerly Sec 32) of the Income-tax Act, 2025 with an example.",
+      regime: "BOTH",
+      intro: "Under Section 33 of the Income-tax Act, 2025, depreciation on business/professional fixed assets is calculated on a 'Block of Assets' (group of assets of the same class carrying the same rate) using the Written Down Value (WDV) method.",
+      body: [
+        "<strong>Conditions for Claiming:</strong> Assessee must be the <strong>owner</strong> (wholly/partly) and the asset must be <strong>used for business or profession</strong> during the Tax Year.",
+        "<strong>Closing WDV Formula:</strong> `Opening WDV (1st April) + Actual Cost of New Assets acquired & put to use − Actual Sale Proceeds of assets sold from the block` (never Book Value!).",
+        "<strong>180-Day Half-Rate Rule:</strong> If a new asset acquired during the Tax Year is <strong>put to use for < 180 days</strong> (on/after 4th October), depreciation on that asset is restricted to <strong>50% of the normal rate</strong>. Remaining Closing WDV gets the full rate.",
+        "<strong>Example (10% Building Block):</strong> Opening WDV ₹10L + Building bought & put to use 1st Jan (<180 days) ₹5L − Sale proceeds ₹6L = Closing WDV ₹9L. Dep = `(₹5L × 5% = ₹25,000) + (₹4L × 10% = ₹40,000) = ₹65,000`.",
+        "<strong>Nil Depreciation Cases:</strong> If Closing WDV ≤ 0 OR every asset in the block is sold, depreciation = Nil (excess/shortfall becomes Short-Term Capital Gain/Loss)."
+      ],
+      conclusion: "Normal Block of Assets depreciation applies identically under both Old and New Tax Regimes (only Additional Depreciation on new factory machinery is restricted to the Old Regime)."
+    },
+    {
+      id: "t10",
+      tag: "Unit 3 · 2025 Q4 OR(a)",
+      q: "Explain PGBP admissibility of: (i) Provision for Bad Debts vs Actual Bad Debts, (ii) Payment to a Relative, (iii) Undervaluation of Closing Stock.",
+      regime: "BOTH",
+      intro: "While computing PGBP under the Income-tax Act, 2025, accounting Net Profit must be adjusted for specific statutory disallowances and valuation errors so that only genuine, realized business expenses reduce taxable profit.",
+      body: [
+        "<strong>(i) Provision vs. Actual Bad Debts:</strong> Any <strong>Provision or Reserve</strong> for doubtful debts is <strong>INADMISSIBLE</strong> (must be added back to Net Profit) as it is an anticipated loss. However, <strong>Actual Bad Debts</strong> genuinely written off as irrecoverable in the books are <strong>100% ADMISSIBLE</strong> (provided the debt was earlier included as income).",
+        "<strong>(ii) Payment to a Relative:</strong> Genuine, reasonable business payments to a relative (e.g., qualified spouse/brother) are admissible. However, any <strong>excessive or unreasonable portion</strong> above Fair Market Value (or full salary to an unqualified relative) is <strong>INADMISSIBLE</strong> and added back to Net Profit.",
+        "<strong>(iii) Undervaluation of Closing Stock:</strong> Since `COGS = Opening Stock + Purchases − Closing Stock`, undervaluing Closing Stock artificially inflates COGS and <strong>understates Net Profit</strong>. Therefore, the undervalued amount must be <strong>ADDED BACK</strong> to Net Profit to reflect true business income."
+      ],
+      conclusion: "All three adjustments apply identically under both Old and New Tax Regimes to ensure businesses cannot artificially suppress taxable profits."
+    },
+    {
+      id: "t11",
+      tag: "Unit 6 · 2025 Q3(a) & 2024 Q4 OR(a)",
+      q: "Explain Capital Gains exemptions on: (i) Investment in Specified Bonds (Sec 85 / old 54EC) and (ii) Urban Agricultural Land (old 54B).",
+      regime: "BOTH",
+      intro: "To encourage long-term infrastructure funding and continued agricultural activity, the Income-tax Act, 2025 provides reinvestment exemptions that reduce taxable Capital Gains identically under both Old and New Tax Regimes.",
+      body: [
+        "<strong>(i) Specified Bonds (Sec 85 / old 54EC) — Eligible Asset:</strong> Available to ALL assessees ONLY on transfer of <strong>Long-Term Land or Building</strong> (NOT on Gold or Shares!).",
+        "<strong>Bonds Time Limit & Cap:</strong> Must invest LTCG within <strong>6 months</strong> from date of sale into 5-year redeemable bonds of <strong>NHAI, REC, PFC, or IRFC</strong>. Max exemption = Lower of LTCG or Bond Cost, strictly capped at <strong>₹50,00,000</strong> per Tax Year. (Lock-in: 5 years.)",
+        "<strong>(ii) Agricultural Land (old 54B) — Eligible Asset:</strong> Available to Individuals/HUFs on sale of <strong>Urban Agricultural Land</strong> used for farming by the assessee/parents for at least <strong>2 years</strong> immediately before sale (works for <strong>BOTH STCG and LTCG</strong>!).",
+        "<strong>Agri Land Time Limit & Amount:</strong> Must purchase new agricultural land (rural or urban) within <strong>2 years</strong> of sale (or deposit in CGAS before ITR due date). Exemption = Lower of Capital Gain or Cost of New Land (lock-in: 3 years)."
+      ],
+      conclusion: "Both exemptions allow taxpayers to defer or eliminate Capital Gains tax provided strict reinvestment timelines and lock-in periods are respected."
+    },
+    {
+      id: "t12",
+      tag: "Unit 4 · Repeated 2024 & 2025!",
+      q: "Explain the provisions of Clubbing of Income of Spouse and Minor Child under Sections 96–99 (formerly Sec 64) of the Income-tax Act, 2025.",
+      regime: "DIFFERS",
+      intro: "Clubbing provisions prevent high-bracket taxpayers from diverting income to their non-earning spouse or minor children to exploit lower tax slabs. Such diverted income is 'clubbed' (added back) into the taxpayer's own Gross Total Income.",
+      body: [
+        "<strong>Minor Child's Income (General Rule):</strong> All passive income of a minor child (e.g., FD interest, rent, dividends) is clubbed in the hands of the <strong>parent whose total income is higher</strong> (if parents are divorced, the parent who maintains the child).",
+        "<strong>Exemption per Minor Child:</strong> An exemption of up to <strong>₹1,500 per minor child</strong> is available strictly under the <strong>Old Tax Regime ONLY</strong> (Nil under New Regime!).",
+        "<strong>2 Major Exceptions (NOT Clubbed):</strong> (a) Income earned by the minor through <strong>manual work</strong> or their own <strong>skill, talent, or specialized knowledge</strong> (e.g., singing/chess prize, child actor); (b) Income of a minor suffering from a <strong>specified disability</strong>.",
+        "<strong>Spouse's Income:</strong> (a) Income from any asset gifted to spouse without adequate consideration is clubbed with the transferor (however, <em>'income on income'</em> from reinvesting that return is NOT clubbed); (b) Salary to spouse from a firm where the taxpayer holds <strong>substantial interest (≥ 20%)</strong> is clubbed ONLY if the spouse lacks requisite technical/professional qualification."
+      ],
+      conclusion: "Thus, clubbing stops artificial tax splitting while fairly excluding genuine self-earned talent income of minors and qualified earnings of spouses."
+    }
+  ],
+
   units: [
     // =========================================================================
     // UNIT 1: RESIDENTIAL STATUS & SCOPE OF TOTAL INCOME

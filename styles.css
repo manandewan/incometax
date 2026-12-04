@@ -682,6 +682,91 @@ dialog::backdrop {
   gap: 12px;
 }
 
+/* Theory 6-Mark Answer Cards */
+.theory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.mode-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.theory-q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.theory-q-title {
+  margin: 8px 0 14px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.theory-part {
+  margin-bottom: 12px;
+}
+
+.theory-part:last-child {
+  margin-bottom: 0;
+}
+
+.theory-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.theory-prose {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.theory-conclusion {
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  margin-top: 12px;
+}
+
 @media (max-width: 600px) {
   .brand-text small { display: none; }
   .unit-card-actions { grid-template-columns: 1fr; }

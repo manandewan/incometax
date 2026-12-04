@@ -11,9 +11,10 @@
   const floatingBtn = document.getElementById("floating-cheat-btn");
 
   const state = {
-    view: "home", // "home" | "unit"
+    view: "home", // "home" | "unit" | "theory"
     unitId: DATA.units[0].id,
     tab: "cheatsheet", // "cheatsheet" | "quiz" | "pyq"
+    theoryMode: "full", // "full" | "glance"
     drawerUnitId: DATA.units[0].id,
     // Per-unit active quiz session (in-memory, fixed order)
     sessions: {},
@@ -164,6 +165,11 @@
   }
 
   document.getElementById("open-drawer-top").addEventListener("click", () => openCheatDrawer(state.unitId));
+  document.getElementById("open-theory-top").addEventListener("click", () => {
+    state.view = "theory";
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
   floatingBtn.addEventListener("click", () => openCheatDrawer(state.unitId));
   document.getElementById("home-brand").addEventListener("click", () => {
     state.view = "home";
@@ -219,7 +225,10 @@
       </section>
 
       <section>
-        <h2 class="section-heading">Standalone 6-Mark Theory Notes (10-Min Read)</h2>
+        <div class="unit-nav-row" style="margin-bottom:12px;">
+          <h2 class="section-heading" style="margin:0;">6-Mark Exam Theory (30 Marks · 12 High-Repeat Qs)</h2>
+          <button id="home-open-theory" class="btn btn-primary btn-sm" type="button">Open 6-Mark Theory Tab →</button>
+        </div>
         <div class="theory-grid">
           ${DATA.standaloneTheory
             .map(
@@ -236,6 +245,15 @@
         </div>
       </section>
     `;
+
+    const homeTheoryBtn = document.getElementById("home-open-theory");
+    if (homeTheoryBtn) {
+      homeTheoryBtn.addEventListener("click", () => {
+        state.view = "theory";
+        render();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    }
 
     mainEl.querySelectorAll("[data-open-unit]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -576,8 +594,88 @@
     `;
   }
 
+  function renderTheory() {
+    floatingBtn.classList.add("hidden");
+    const isGlance = state.theoryMode === "glance";
+
+    mainEl.innerHTML = `
+      <div class="unit-nav-row">
+        <button id="theory-back-home" class="btn btn-outline btn-sm" type="button">← All Units</button>
+        <span class="badge badge-diff">12 Expected 6-Mark Questions · 30 Marks</span>
+      </div>
+
+      <section class="theory-toolbar">
+        <div>
+          <h1 style="margin:0 0 2px;font-size:20px;">DU B.Com 6-Mark Theory Bank</h1>
+          <p style="margin:0;font-size:13px;color:var(--muted);">
+            ${
+              isGlance
+                ? "Quick Glance Mode — showing ONLY Main Body scoring bullet points for rapid recall."
+                : "Full DU Answer-Sheet Mode — Introduction → Main Body Bullets → Conclusion."
+            }
+          </p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Theory display mode">
+          <button type="button" class="mode-btn ${!isGlance ? "active" : ""}" data-theory-mode="full">Full 6-Mark Answer</button>
+          <button type="button" class="mode-btn ${isGlance ? "active" : ""}" data-theory-mode="glance">Quick Glance (Bullets Only)</button>
+        </div>
+      </section>
+
+      <div class="subunit-stack">
+        ${DATA.theoryBank
+          .map(
+            (t, idx) => `
+            <article class="theory-q-card">
+              <div class="unit-card-top">
+                <span class="badge badge-neutral">Q${idx + 1} · ${t.tag}</span>
+                ${regimeBadgeHTML(t.regime)}
+              </div>
+              <h2 class="theory-q-title">${t.q}</h2>
+
+              ${
+                !isGlance
+                  ? `<div class="theory-part">
+                      <div class="theory-label">Introduction</div>
+                      <p class="theory-prose">${fmt(t.intro)}</p>
+                    </div>`
+                  : ""
+              }
+
+              <div class="theory-part">
+                <div class="theory-label">Main Body (Key Scoring Points)</div>
+                <ul class="clean-list">${t.body.map((b) => `<li>${fmt(b)}</li>`).join("")}</ul>
+              </div>
+
+              ${
+                !isGlance
+                  ? `<div class="theory-conclusion">
+                      <div class="theory-label" style="margin-bottom:3px;">Conclusion</div>
+                      ${fmt(t.conclusion)}
+                    </div>`
+                  : ""
+              }
+            </article>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.getElementById("theory-back-home").addEventListener("click", () => {
+      state.view = "home";
+      render();
+    });
+
+    mainEl.querySelectorAll("[data-theory-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.theoryMode = btn.dataset.theoryMode;
+        render();
+      });
+    });
+  }
+
   function render() {
     if (state.view === "home") renderHome();
+    else if (state.view === "theory") renderTheory();
     else renderUnit();
   }
 
