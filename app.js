@@ -1,6 +1,7 @@
 (function () {
   const DATA = window.IT_DATA;
   const STORAGE_KEY = "it_exam_2025_progress_v1";
+  const SESSION_KEY = "it_exam_2025_state_v2";
 
   const mainEl = document.getElementById("app-main");
   const drawerEl = document.getElementById("cheat-drawer");
@@ -10,17 +11,54 @@
   const drawerBody = document.getElementById("drawer-body");
   const floatingBtn = document.getElementById("floating-cheat-btn");
 
+  const savedAppState = loadAppState();
+
   const state = {
-    view: "home", // "home" | "unit" | "theory"
-    unitId: DATA.units[0].id,
-    tab: "cheatsheet", // "cheatsheet" | "quiz" | "pyq"
-    theoryMode: "full", // "full" | "glance"
-    drawerUnitId: DATA.units[0].id,
-    // Per-unit active quiz session (in-memory, fixed order)
-    sessions: {},
+    view: savedAppState.view || "home", // "home" | "unit" | "theory"
+    unitId: savedAppState.unitId || DATA.units[0].id,
+    tab: savedAppState.tab || "cheatsheet", // "cheatsheet" | "quiz" | "pyq"
+    theoryMode: savedAppState.theoryMode || "full", // "full" | "glance"
+    drawerUnitId: savedAppState.unitId || DATA.units[0].id,
+    // Persisted per-unit active quiz sessions
+    sessions: savedAppState.sessions || {},
     // Persisted best scores { [unitId]: { correct, total } }
     scores: loadScores()
   };
+
+  function loadAppState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SESSION_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function persistAppState() {
+    try {
+      const serializableSessions = {};
+      for (const [uid, s] of Object.entries(state.sessions)) {
+        serializableSessions[uid] = {
+          qIndices: s.qIndices || null,
+          idx: s.idx || 0,
+          answers: s.answers || {},
+          hintsShown: s.hintsShown || {},
+          finished: !!s.finished,
+          isRetry: !!s.isRetry
+        };
+      }
+      localStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify({
+          view: state.view,
+          unitId: state.unitId,
+          tab: state.tab,
+          theoryMode: state.theoryMode,
+          sessions: serializableSessions
+        })
+      );
+    } catch {}
+  }
 
   function loadScores() {
     try {
@@ -32,8 +70,8 @@
 
   function saveScore(unitId, correct, total) {
     const prev = state.scores[unitId];
-    if (!prev || correct >= prev.correct) {
-      state.scores[unitId] = { correct, total };
+    if (!prev || correct >= prev.correct || prev.total !== total) {
+      state.scores[unitId] = { correct: Math.max(correct, prev?.total === total ? prev.correct : 0), total };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.scores));
       } catch {}
@@ -41,17 +79,24 @@
   }
 
   function getSession(unit) {
-    if (!state.sessions[unit.id]) {
-      state.sessions[unit.id] = {
-        questions: unit.quiz,
+    let s = state.sessions[unit.id];
+    if (!s) {
+      s = {
+        qIndices: null,
         idx: 0,
         answers: {},
         hintsShown: {},
         finished: false,
         isRetry: false
       };
+      state.sessions[unit.id] = s;
     }
-    return state.sessions[unit.id];
+    const questions = Array.isArray(s.qIndices)
+      ? s.qIndices.map((i) => unit.quiz[i]).filter(Boolean)
+      : unit.quiz;
+    if (s.idx >= questions.length) s.idx = 0;
+    s.questions = questions.length ? questions : unit.quiz;
+    return s;
   }
 
   function fmt(str) {
@@ -192,12 +237,17 @@
         </div>
         <div class="progress-pill">
           <div class="progress-pill-top">
-            <span>Quiz Mastery</span>
+            <span>Quiz Mastery (Saved Locally)</span>
             <strong>${totalCorrect} / ${totalQs} (${pct}%)</strong>
           </div>
           <div class="progress-track">
             <div class="progress-fill" style="width: ${pct}%"></div>
           </div>
+          ${
+            totalCorrect > 0 || Object.keys(state.sessions).length > 0
+              ? `<button id="reset-all-progress" class="btn btn-ghost btn-sm" type="button" style="margin-top:10px;width:100%;font-size:12px;">Reset All Saved Progress</button>`
+              : ""
+          }
         </div>
       </section>
 
@@ -245,6 +295,20 @@
         </div>
       </section>
     `;
+
+    const resetAllBtn = document.getElementById("reset-all-progress");
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener("click", () => {
+        if (!window.confirm("Reset all saved quiz scores and in-progress answers?")) return;
+        state.scores = {};
+        state.sessions = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(SESSION_KEY);
+        } catch {}
+        render();
+      });
+    }
 
     const homeTheoryBtn = document.getElementById("home-open-theory");
     if (homeTheoryBtn) {
@@ -473,6 +537,7 @@
     if (restartBtn) {
       restartBtn.addEventListener("click", () => {
         state.sessions[unit.id] = {
+          qIndices: null,
           questions: unit.quiz,
           idx: 0,
           answers: {},
@@ -487,9 +552,16 @@
     const retryBtn = document.getElementById("quiz-retry-missed");
     if (retryBtn) {
       retryBtn.addEventListener("click", () => {
-        const missed = sess.questions.filter((q, i) => sess.answers[i] !== q.ans);
+        const missedIndices = [];
+        sess.questions.forEach((q, i) => {
+          if (sess.answers[i] !== q.ans) {
+            const origIdx = unit.quiz.indexOf(q);
+            if (origIdx !== -1) missedIndices.push(origIdx);
+          }
+        });
         state.sessions[unit.id] = {
-          questions: missed,
+          qIndices: missedIndices,
+          questions: missedIndices.map((i) => unit.quiz[i]),
           idx: 0,
           answers: {},
           hintsShown: {},
@@ -674,6 +746,7 @@
   }
 
   function render() {
+    persistAppState();
     if (state.view === "home") renderHome();
     else if (state.view === "theory") renderTheory();
     else renderUnit();

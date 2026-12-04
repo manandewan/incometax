@@ -267,6 +267,7 @@ body {
 
 .unit-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -767,7 +768,180 @@ dialog::backdrop {
   margin-top: 12px;
 }
 
-@media (max-width: 600px) {
-  .brand-text small { display: none; }
-  .unit-card-actions { grid-template-columns: 1fr; }
+/* Touch-friendly defaults */
+button, .btn, .opt-btn, .pill, .tab-btn, .mode-btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawer-body {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .topbar-inner {
+    min-height: 54px;
+    gap: 8px;
+  }
+
+  .brand-text strong {
+    font-size: 14px;
+  }
+
+  .brand-text small {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .topbar-actions .btn-sm {
+    padding: 7px 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+  .main-content {
+    padding-top: 14px;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-card {
+    padding: 15px;
+    margin-bottom: 16px;
+  }
+
+  .hero-card h1 {
+    font-size: 18px;
+  }
+
+  .progress-pill {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .unit-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .unit-card {
+    padding: 15px;
+  }
+
+  .unit-card-actions {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .unit-card-actions .btn {
+    min-height: 40px;
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+
+  .unit-nav-row {
+    gap: 8px;
+  }
+
+  .unit-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .unit-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 6px 12px;
+  }
+
+  .tabs {
+    gap: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .quiz-card, .card, .theory-q-card, .unit-header-card {
+    padding: 15px;
+  }
+
+  .badge {
+    white-space: normal;
+    line-height: 1.3;
+    max-width: 100%;
+  }
+
+  .quiz-question {
+    font-size: 15px;
+  }
+
+  .opt-btn {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .quiz-footer {
+    gap: 8px;
+  }
+
+  .quiz-footer .btn {
+    flex: 1;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .theory-toolbar {
+    padding: 14px;
+  }
+
+  .mode-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mode-btn {
+    min-height: 38px;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+
+  .exam-table {
+    font-size: 13px;
+  }
+
+  .exam-table th, .exam-table td {
+    padding: 8px 9px;
+  }
+
+  .floating-cheat {
+    right: 12px;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 24px);
+    min-height: 44px;
+    border-radius: 12px;
+  }
+
+  dialog#cheat-drawer {
+    width: 100vw;
+    max-width: 100vw;
+    border-left: none;
+  }
 }
