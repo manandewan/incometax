@@ -1,0 +1,585 @@
+(function () {
+  const DATA = window.IT_DATA;
+  const STORAGE_KEY = "it_exam_2025_progress_v1";
+
+  const mainEl = document.getElementById("app-main");
+  const drawerEl = document.getElementById("cheat-drawer");
+  const drawerTitle = document.getElementById("drawer-title");
+  const drawerSub = document.getElementById("drawer-subtitle");
+  const drawerPills = document.getElementById("drawer-unit-pills");
+  const drawerBody = document.getElementById("drawer-body");
+  const floatingBtn = document.getElementById("floating-cheat-btn");
+
+  const state = {
+    view: "home", // "home" | "unit"
+    unitId: DATA.units[0].id,
+    tab: "cheatsheet", // "cheatsheet" | "quiz" | "pyq"
+    drawerUnitId: DATA.units[0].id,
+    // Per-unit active quiz session (in-memory, fixed order)
+    sessions: {},
+    // Persisted best scores { [unitId]: { correct, total } }
+    scores: loadScores()
+  };
+
+  function loadScores() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveScore(unitId, correct, total) {
+    const prev = state.scores[unitId];
+    if (!prev || correct >= prev.correct) {
+      state.scores[unitId] = { correct, total };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.scores));
+      } catch {}
+    }
+  }
+
+  function getSession(unit) {
+    if (!state.sessions[unit.id]) {
+      state.sessions[unit.id] = {
+        questions: unit.quiz,
+        idx: 0,
+        answers: {},
+        hintsShown: {},
+        finished: false,
+        isRetry: false
+      };
+    }
+    return state.sessions[unit.id];
+  }
+
+  function fmt(str) {
+    return String(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
+  function regimeBadgeHTML(regime) {
+    if (regime === "BOTH") return `<span class="badge badge-both">SAME IN BOTH</span>`;
+    if (regime === "OLD") return `<span class="badge badge-old">OLD REGIME ONLY</span>`;
+    return `<span class="badge badge-diff">DIFFERS: OLD vs NEW</span>`;
+  }
+
+  // ---- Theme Toggle (Modern Web Guidance two-state override) ----
+  const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+  function getEffectiveTheme() {
+    const stored = (() => {
+      try { return localStorage.getItem("color-scheme"); } catch { return null; }
+    })();
+    if (stored === "light" || stored === "dark") return stored;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const current = getEffectiveTheme();
+    const target = current === "dark" ? "light" : "dark";
+    const sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (target === sys) {
+      try { localStorage.removeItem("color-scheme"); } catch {}
+      metaColorScheme.content = "light dark";
+    } else {
+      try { localStorage.setItem("color-scheme", target); } catch {}
+      metaColorScheme.content = target;
+    }
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === "color-scheme") {
+      metaColorScheme.content = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+    }
+  });
+
+  // ---- Safari fallback for <dialog closedby="any"> ----
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    drawerEl.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, drawerEl); });
+    drawerEl.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e, drawerEl)) drawerEl.close();
+    });
+  }
+
+  // ---- Cheat Sheet Drawer ----
+  function renderDrawer(unitId) {
+    state.drawerUnitId = unitId || state.unitId;
+    const isTheory = state.drawerUnitId === "theory";
+
+    drawerPills.innerHTML =
+      DATA.units
+        .map(
+          (u) =>
+            `<button type="button" class="pill ${state.drawerUnitId === u.id ? "active" : ""}" data-drawer-unit="${u.id}">${u.num}</button>`
+        )
+        .join("") +
+      `<button type="button" class="pill ${isTheory ? "active" : ""}" data-drawer-unit="theory">Theory</button>`;
+
+    drawerPills.querySelectorAll("[data-drawer-unit]").forEach((btn) => {
+      btn.addEventListener("click", () => renderDrawer(btn.dataset.drawerUnit));
+    });
+
+    if (isTheory) {
+      drawerTitle.textContent = "Standalone 6-Mark Theory";
+      drawerSub.textContent = "PAN · Tax Year (Sec 3) · Exempted Incomes";
+      drawerBody.innerHTML = DATA.standaloneTheory
+        .map(
+          (t) => `
+          <div class="card">
+            <div class="subunit-head">
+              <h3>${t.title}</h3>
+              ${regimeBadgeHTML(t.regime)}
+            </div>
+            <ul class="clean-list">${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+          </div>`
+        )
+        .join("");
+      return;
+    }
+
+    const unit = DATA.units.find((u) => u.id === state.drawerUnitId) || DATA.units[0];
+    drawerTitle.textContent = `${unit.num}: ${unit.title}`;
+    drawerSub.textContent = `${unit.qTag} · ${unit.regimeBadge}`;
+    drawerBody.innerHTML = unit.subunits
+      .map(
+        (s) => `
+        <div class="card">
+          <div class="subunit-head">
+            <h3>${s.name}</h3>
+            ${regimeBadgeHTML(s.regime)}
+          </div>
+          <ul class="clean-list">${s.bullets.map((b) => `<li>${fmt(b)}</li>`).join("")}</ul>
+        </div>`
+      )
+      .join("");
+  }
+
+  function openCheatDrawer(unitId) {
+    renderDrawer(unitId || state.unitId);
+    if (!drawerEl.open) drawerEl.showModal();
+  }
+
+  document.getElementById("open-drawer-top").addEventListener("click", () => openCheatDrawer(state.unitId));
+  floatingBtn.addEventListener("click", () => openCheatDrawer(state.unitId));
+  document.getElementById("home-brand").addEventListener("click", () => {
+    state.view = "home";
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  // ---- Home View ----
+  function renderHome() {
+    floatingBtn.classList.add("hidden");
+    const totalQs = DATA.units.reduce((acc, u) => acc + u.quiz.length, 0);
+    const totalCorrect = DATA.units.reduce((acc, u) => acc + (state.scores[u.id]?.correct || 0), 0);
+    const pct = totalQs ? Math.round((totalCorrect / totalQs) * 100) : 0;
+
+    mainEl.innerHTML = `
+      <section class="hero-card">
+        <div>
+          <h1>DU B.Com Sem 5 · Income Tax Revision Hub</h1>
+          <p>Strictly <strong>Income-tax Act, 2025 + Income-tax Rules, 2026</strong> (Tax Year 2026–27). Fixed-order trap quizzes, optional hints, live Cheat Sheet drawer &amp; DU Exam Answer-Sheet PYQs.</p>
+        </div>
+        <div class="progress-pill">
+          <div class="progress-pill-top">
+            <span>Quiz Mastery</span>
+            <strong>${totalCorrect} / ${totalQs} (${pct}%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="unit-grid">
+        ${DATA.units
+          .map((u) => {
+            const sc = state.scores[u.id];
+            const scoreLabel = sc ? `Best: ${sc.correct}/${sc.total}` : `${u.quiz.length} Trap Qs`;
+            return `
+            <article class="unit-card">
+              <div class="unit-card-top">
+                <span class="badge badge-neutral">${u.num} · ${u.qTag}</span>
+                <span class="badge ${sc && sc.correct === sc.total ? "badge-both" : "badge-diff"}">${scoreLabel}</span>
+              </div>
+              <h2>${u.title}</h2>
+              <p>${u.shortDesc}</p>
+              <div class="unit-card-actions">
+                <button class="btn btn-outline" type="button" data-open-unit="${u.id}" data-tab="cheatsheet">Cheat Sheet</button>
+                <button class="btn btn-primary" type="button" data-open-unit="${u.id}" data-tab="quiz">Trap Quiz</button>
+                <button class="btn btn-outline" type="button" data-open-unit="${u.id}" data-tab="pyq">Solved PYQ</button>
+              </div>
+            </article>`;
+          })
+          .join("")}
+      </section>
+
+      <section>
+        <h2 class="section-heading">Standalone 6-Mark Theory Notes (10-Min Read)</h2>
+        <div class="theory-grid">
+          ${DATA.standaloneTheory
+            .map(
+              (t) => `
+              <article class="card">
+                <div class="subunit-head">
+                  <h3>${t.title}</h3>
+                  ${regimeBadgeHTML(t.regime)}
+                </div>
+                <ul class="clean-list">${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+              </article>`
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    mainEl.querySelectorAll("[data-open-unit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.view = "unit";
+        state.unitId = btn.dataset.openUnit;
+        state.tab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    });
+  }
+
+  // ---- Unit View ----
+  function renderUnit() {
+    const unit = DATA.units.find((u) => u.id === state.unitId) || DATA.units[0];
+    floatingBtn.classList.toggle("hidden", state.tab !== "quiz");
+
+    let tabBodyHTML = "";
+    if (state.tab === "cheatsheet") tabBodyHTML = buildCheatSheetTab(unit);
+    else if (state.tab === "quiz") tabBodyHTML = buildQuizTab(unit);
+    else tabBodyHTML = buildPyqTab(unit);
+
+    mainEl.innerHTML = `
+      <div class="unit-nav-row">
+        <button id="back-home" class="btn btn-outline btn-sm" type="button">← All Units</button>
+        <div class="unit-pills">
+          ${DATA.units
+            .map(
+              (u) =>
+                `<button type="button" class="pill ${u.id === unit.id ? "active" : ""}" data-switch-unit="${u.id}">${u.num}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <section class="unit-header-card">
+        <div class="unit-card-top">
+          <span class="badge badge-neutral">${unit.num} · ${unit.qTag}</span>
+          <span class="badge badge-diff">${unit.regimeBadge}</span>
+        </div>
+        <h1>${unit.title}</h1>
+        <p style="margin:0;color:var(--muted);font-size:14px;">${unit.shortDesc}</p>
+      </section>
+
+      <nav class="tabs" aria-label="Unit sections">
+        <button class="tab-btn ${state.tab === "cheatsheet" ? "active" : ""}" data-set-tab="cheatsheet" type="button">Cheat Sheet (${unit.subunits.length} Subunits)</button>
+        <button class="tab-btn ${state.tab === "quiz" ? "active" : ""}" data-set-tab="quiz" type="button">Trap Quiz (${unit.quiz.length} Qs)</button>
+        <button class="tab-btn ${state.tab === "pyq" ? "active" : ""}" data-set-tab="pyq" type="button">Solved PYQ (Exam Format)</button>
+      </nav>
+
+      <div id="tab-content">${tabBodyHTML}</div>
+    `;
+
+    document.getElementById("back-home").addEventListener("click", () => {
+      state.view = "home";
+      render();
+    });
+
+    mainEl.querySelectorAll("[data-switch-unit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.unitId = btn.dataset.switchUnit;
+        render();
+      });
+    });
+
+    mainEl.querySelectorAll("[data-set-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.setTab;
+        render();
+      });
+    });
+
+    if (state.tab === "quiz") bindQuizEvents(unit);
+  }
+
+  function buildCheatSheetTab(unit) {
+    return `
+      <div class="subunit-stack">
+        ${unit.subunits
+          .map(
+            (s) => `
+            <article class="card">
+              <div class="subunit-head">
+                <h3>${s.name}</h3>
+                ${regimeBadgeHTML(s.regime)}
+              </div>
+              <ul class="clean-list">${s.bullets.map((b) => `<li>${fmt(b)}</li>`).join("")}</ul>
+            </article>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function buildQuizTab(unit) {
+    const sess = getSession(unit);
+    const qs = sess.questions;
+    const total = qs.length;
+
+    if (sess.finished) {
+      const correct = Object.entries(sess.answers).filter(([i, a]) => qs[i].ans === a).length;
+      const pct = Math.round((correct / total) * 100);
+      const missed = qs.map((q, i) => ({ q, i })).filter(({ i }) => sess.answers[i] !== qs[i].ans);
+
+      return `
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <div>
+              <span class="badge ${missed.length === 0 ? "badge-both" : "badge-diff"}">${sess.isRetry ? "Retry Complete" : "Quiz Complete"}</span>
+              <h2 style="margin:8px 0 2px;">${correct} / ${total} (${pct}%)</h2>
+              <p style="margin:0;font-size:13px;color:var(--muted);">${
+                missed.length === 0
+                  ? "Flawless! Every trap in this unit is locked in."
+                  : `You missed ${missed.length} question(s) — review below or retry them now.`
+              }</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${missed.length > 0 ? `<button id="quiz-retry-missed" class="btn btn-primary btn-sm" type="button">Retry Missed (${missed.length})</button>` : ""}
+              <button id="quiz-restart" class="btn btn-outline btn-sm" type="button">Restart Full Quiz</button>
+            </div>
+          </div>
+          ${
+            missed.length > 0
+              ? `<div class="subunit-stack" style="margin-top:16px;">
+                  ${missed
+                    .map(
+                      ({ q }) => `
+                      <div class="card" style="padding:14px;">
+                        <div class="badge badge-neutral" style="margin-bottom:6px;">${q.tag}</div>
+                        <div style="font-weight:600;font-size:14px;margin-bottom:6px;">${q.q}</div>
+                        <div style="font-size:13px;color:var(--muted);"><strong>Answer:</strong> ${q.opts[q.ans]}<br/>${q.exp}</div>
+                      </div>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    const item = qs[sess.idx];
+    const chosen = sess.answers[sess.idx];
+    const hintVisible = !!sess.hintsShown[sess.idx];
+    const answeredCount = Object.keys(sess.answers).length;
+    const correctCount = Object.entries(sess.answers).filter(([i, a]) => qs[i].ans === a).length;
+    const progressPct = Math.round(((sess.idx + 1) / total) * 100);
+
+    return `
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-diff">${item.tag}</span>
+            <span style="font-size:13px;color:var(--muted);font-family:monospace;">Q ${sess.idx + 1} / ${total}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:13px;font-weight:700;font-family:monospace;">Score: ${correctCount}/${answeredCount}</span>
+            <button id="quiz-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin-bottom:14px;">
+          <div class="progress-fill" style="width:${progressPct}%"></div>
+        </div>
+
+        <p class="quiz-question">${item.q}</p>
+
+        <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="toggle-hint-btn" class="btn btn-outline btn-sm" type="button">
+            ${hintVisible ? "Hide Hint" : "Show Hint"}
+          </button>
+          <button id="quiz-open-cheat" class="btn btn-ghost btn-sm" type="button">
+            Open ${unit.num} Cheat Sheet
+          </button>
+        </div>
+
+        ${hintVisible ? `<div class="hint-box"><strong>Hint:</strong> ${item.hint}</div>` : ""}
+
+        <div class="options-stack">
+          ${item.opts
+            .map((opt, i) => {
+              let cls = "opt-btn";
+              let mark = String.fromCharCode(65 + i) + ".";
+              if (chosen !== undefined) {
+                if (i === item.ans) { cls += " correct"; mark = "✓"; }
+                else if (i === chosen) { cls += " wrong"; mark = "✗"; }
+                else { cls += " dim"; }
+              }
+              return `<button type="button" class="${cls}" data-opt="${i}" ${chosen !== undefined ? "disabled" : ""}>
+                <span class="opt-letter">${mark}</span>
+                <span>${opt}</span>
+              </button>`;
+            })
+            .join("")}
+        </div>
+
+        ${
+          chosen !== undefined
+            ? `<div class="feedback-box ${chosen === item.ans ? "ok" : "bad"}">
+                <strong>${chosen === item.ans ? "Correct!" : "Trap caught!"}</strong> ${item.exp}
+              </div>`
+            : ""
+        }
+
+        <div class="quiz-footer">
+          <button id="quiz-prev" class="btn btn-outline btn-sm" type="button" ${sess.idx === 0 ? "disabled" : ""}>← Prev</button>
+          <button id="quiz-next" class="btn btn-primary btn-sm" type="button">${sess.idx === total - 1 ? "Finish Quiz ✓" : "Next →"}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindQuizEvents(unit) {
+    const sess = getSession(unit);
+
+    const restartBtn = document.getElementById("quiz-restart") || document.getElementById("quiz-reset-btn");
+    if (restartBtn) {
+      restartBtn.addEventListener("click", () => {
+        state.sessions[unit.id] = {
+          questions: unit.quiz,
+          idx: 0,
+          answers: {},
+          hintsShown: {},
+          finished: false,
+          isRetry: false
+        };
+        render();
+      });
+    }
+
+    const retryBtn = document.getElementById("quiz-retry-missed");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        const missed = sess.questions.filter((q, i) => sess.answers[i] !== q.ans);
+        state.sessions[unit.id] = {
+          questions: missed,
+          idx: 0,
+          answers: {},
+          hintsShown: {},
+          finished: false,
+          isRetry: true
+        };
+        render();
+      });
+    }
+
+    const hintBtn = document.getElementById("toggle-hint-btn");
+    if (hintBtn) {
+      hintBtn.addEventListener("click", () => {
+        sess.hintsShown[sess.idx] = !sess.hintsShown[sess.idx];
+        render();
+      });
+    }
+
+    const openCheatBtn = document.getElementById("quiz-open-cheat");
+    if (openCheatBtn) {
+      openCheatBtn.addEventListener("click", () => openCheatDrawer(unit.id));
+    }
+
+    mainEl.querySelectorAll("[data-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pick = Number(btn.dataset.opt);
+        sess.answers[sess.idx] = pick;
+        if (!sess.isRetry) {
+          const correct = Object.entries(sess.answers).filter(([i, a]) => sess.questions[i].ans === a).length;
+          saveScore(unit.id, correct, unit.quiz.length);
+        }
+        render();
+      });
+    });
+
+    const prevBtn = document.getElementById("quiz-prev");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (sess.idx > 0) { sess.idx--; render(); }
+      });
+    }
+
+    const nextBtn = document.getElementById("quiz-next");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (sess.idx < sess.questions.length - 1) {
+          sess.idx++;
+        } else {
+          sess.finished = true;
+          if (!sess.isRetry) {
+            const correct = Object.entries(sess.answers).filter(([i, a]) => sess.questions[i].ans === a).length;
+            saveScore(unit.id, correct, unit.quiz.length);
+          }
+        }
+        render();
+      });
+    }
+  }
+
+  function buildPyqTab(unit) {
+    const p = unit.pyq;
+    return `
+      <article class="card">
+        <div class="subunit-head">
+          <div>
+            <span class="badge badge-neutral">${p.source}</span>
+            <h2 style="margin:8px 0 0;font-size:18px;">Exam Answer-Sheet Presentation</h2>
+          </div>
+          <span class="badge badge-diff">${p.regime}</span>
+        </div>
+
+        <div class="pyq-problem">
+          <strong>Question:</strong> ${p.problem}
+        </div>
+
+        <h3>${p.part1Title}</h3>
+        <ul class="clean-list" style="margin-bottom:16px;">
+          ${p.part1Bullets.map((b) => `<li>${fmt(b)}</li>`).join("")}
+        </ul>
+
+        <h3>Computation Table</h3>
+        <div class="table-wrap">
+          <table class="exam-table">
+            <thead>
+              <tr>${p.tableHeaders.map((h) => `<th>${h}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${p.tableRows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+              <tr class="total-row">
+                <td colspan="${p.tableHeaders.length - 1}">${p.totalLabel}</td>
+                <td>${p.totalValue}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notes-box">
+          <h3 style="margin-top:0;">Examiner Working Notes (Write These for Full Marks!)</h3>
+          <ul class="clean-list">${p.notes.map((n) => `<li>${n}</li>`).join("")}</ul>
+        </div>
+      </article>
+    `;
+  }
+
+  function render() {
+    if (state.view === "home") renderHome();
+    else renderUnit();
+  }
+
+  render();
+})();

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <title>DU B.Com Sem 5 · Income Tax 2025 Revision Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button id="home-brand" class="brand" type="button">
+        <span class="brand-badge">IT · 2025</span>
+        <span class="brand-text">
+          <strong>Income Tax Revision Hub</strong>
+          <small>Income-tax Act, 2025 + Rules, 2026</small>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <button id="open-drawer-top" class="btn btn-outline btn-sm" type="button">
+          Cheat Sheet
+        </button>
+        <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle color theme">
+          <span class="theme-icon-light" aria-hidden="true">☀</span>
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="container main-content"></main>
+
+  <!-- Floating Cheat Sheet Button (visible during quizzes) -->
+  <button id="floating-cheat-btn" class="floating-cheat hidden" type="button">
+    Quick Cheat Sheet
+  </button>
+
+  <!-- Native Slide-Over Cheat Sheet Drawer (<dialog>) -->
+  <dialog id="cheat-drawer" closedby="any" aria-labelledby="drawer-title">
+    <div class="drawer-shell">
+      <div class="drawer-header">
+        <div>
+          <h1 id="drawer-title" class="drawer-title">Cheat Sheet</h1>
+          <p id="drawer-subtitle" class="drawer-sub">Income-tax Act, 2025 + Rules, 2026</p>
+        </div>
+        <form method="dialog">
+          <button class="btn btn-outline btn-sm" value="close" autofocus>Close</button>
+        </form>
+      </div>
+      <div id="drawer-unit-pills" class="drawer-pills"></div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
