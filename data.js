@@ -164,6 +164,38 @@ window.IT_DATA = {
           opts: ["₹10,95,000", "₹11,95,000", "₹11,20,000", "₹11,70,000"],
           ans: 0,
           exp: "Salary (10L − 75k = ₹9,25,000) + Mumbai rent (2L − 60k = ₹1,40,000) + 50% UK Bonds (₹30,000) + Brother gift (Exempt) = ₹10,95,000!"
+        },
+        {
+          tag: "Subunit 2 · Exact Day-Counting",
+          q: "Ms. Ananya (Indian citizen) leaves India for the FIRST time on 15th Sept 2026 for employment in Canada. She visits India from 15th March 2027 to 29th March 2027. Days in India & Status?",
+          hint: "Count BOTH departure day (15th Sept) and arrival+departure days in March (29 − 15 + 1 = 15 days)! 'First time' = ROR if Resident.",
+          opts: ["182 days · NOR", "183 days · ROR", "181 days · NR", "183 days · NOR"],
+          ans: 1,
+          exp: "Apr(30)+May(31)+Jun(30)+Jul(31)+Aug(31)+Sep(15)+Mar(15) = 183 days ≥ 182 → Resident! Since she left for the first time, she satisfies both Additional Conditions → ROR!"
+        },
+        {
+          tag: "Subunit 2 · Visiting Citizen ≤ ₹15L",
+          q: "Ms. Priya (Indian citizen settled in USA) visits India for 150 days (450 days in 4 preceding TYs; 800 days in 7 preceding TYs). Her Indian income is ₹14,00,000. Status?",
+          hint: "For a visiting Indian citizen with Indian income ≤ ₹15L, does the 60-day or 120-day rule apply?",
+          opts: ["ROR", "NOR (RNOR)", "Non-Resident (NR)"],
+          ans: 2,
+          exp: "Visiting Indian citizen with Indian income ≤ ₹15L → check ONLY ≥ 182 days! 150 < 182 → Non-Resident (NR)."
+        },
+        {
+          tag: "Subunit 4 · Computed vs Gross Wording",
+          q: "An ROR (Old Regime) has: 'Income from Salary (computed)' ₹8,00,000; 'Rent received from flat' ₹2,00,000; Past untaxed foreign profit brought to India ₹1,00,000. Taxable Income?",
+          hint: "Do NOT deduct ₹50k again on '(computed)' salary! DO deduct 30% on gross 'Rent received'. Past foreign profit = Exempt for ALL.",
+          opts: ["₹8,90,000", "₹9,40,000", "₹10,40,000", "₹10,00,000"],
+          ans: 1,
+          exp: "Computed salary = ₹8,00,000 (no extra SD). Gross rent after 30% SD = ₹1,40,000. Past foreign profit = Nil for ALL. Total = ₹9,40,000!"
+        },
+        {
+          tag: "Subunit 4 · 3-Bucket ROR/NOR/NR Split",
+          q: "Ms. Radhika has: Indian dividend ₹2,80,000; Melbourne hotel profit (controlled from India) ₹3,00,000; Canada HP income remitted to India ₹2,50,000. Taxable Income for NOR and NR?",
+          hint: "NOR = Bucket 1 + Bucket 2. NR = Bucket 1 ONLY. Remittance of foreign income is still Bucket 3 (ROR only)!",
+          opts: ["NOR: ₹8,30,000 | NR: ₹5,80,000", "NOR: ₹5,80,000 | NR: ₹2,80,000", "NOR: ₹5,30,000 | NR: ₹2,80,000"],
+          ans: 1,
+          exp: "Bucket 1 (Indian dividend ₹2.8L) + Bucket 2 (Melbourne controlled from India ₹3L) = ₹5,80,000 for NOR. Only Bucket 1 = ₹2,80,000 for NR!"
         }
       ],
       pyq: {
@@ -307,6 +339,42 @@ window.IT_DATA = {
           ],
           ans: 2,
           exp: "Under New Regime, inter-head set-off of HP loss is blocked, BUT a Let-Out HP loss can still be carried forward for 8 Tax Years against future HP income!"
+        },
+        {
+          tag: "Subunit 1 · Pure Vacancy (A < ER)",
+          q: "Let-out house: ER = ₹3,00,000. Monthly rent = ₹20,000 (12m = ₹2,40,000). Vacant for 2 months (₹40,000). Default = Nil. What is GAV?",
+          hint: "Compare 12-month rent (₹2,40,000) against ER (₹3,00,000). Is vacancy the cause of rent being lower?",
+          opts: ["₹2,00,000", "₹2,40,000", "₹3,00,000 (ER — no vacancy relief!)", "₹2,60,000"],
+          ans: 2,
+          exp: "Even without vacancy, 12m rent (₹2.4L) < ER (₹3L) → vacancy is NOT the cause → no vacancy relief → GAV = ER = ₹3,00,000!"
+        },
+        {
+          tag: "Subunit 1 · Mix (Default + Vacancy, A ≥ ER)",
+          q: "ER = ₹3,00,000. Monthly rent = ₹30,000 (12m = ₹3,60,000). Allowed Default (Rule 4 met) = ₹40,000. Vacant = 2 months (₹60,000). What is GAV?",
+          hint: "Compute A = 3,60,000 − 40,000. Since A ≥ ER, subtract vacancy from A!",
+          opts: ["₹3,00,000 (ER)", "₹3,20,000", "₹2,60,000 (3.6L − 40k − 60k)", "₹2,80,000"],
+          ans: 2,
+          exp: "A = 3,60,000 − 40,000 = ₹3,20,000 ≥ ER (₹3L) → vacancy relief allowed → GAV = 3,20,000 − 60,000 = ₹2,60,000!"
+        },
+        {
+          tag: "Subunit 1 · 30% on NAV & Actual Repairs",
+          q: "Let-out house: GAV = ₹6,00,000; Municipal tax paid by owner = ₹50,000; Actual repairs & insurance = ₹40,000; Loan interest = Nil. Income from House Property?",
+          hint: "First compute NAV = GAV − Municipal Tax, then take 30% of NAV (ignore actual repairs!).",
+          opts: ["₹3,85,000", "₹3,45,000", "₹3,70,000", "₹4,20,000"],
+          ans: 0,
+          exp: "NAV = 6,00,000 − 50,000 = ₹5,50,000. Less 30% SD u/s 22 (₹1,65,000; ignore ₹40k actual repairs!) = ₹3,85,000!"
+        },
+        {
+          tag: "Subunit 3 · More Than 2 Self-Occupied Houses",
+          q: "Mr. K owns 3 houses, ALL self-occupied by his family (no rent earned). How are they taxed?",
+          hint: "What is the maximum number of houses allowed as Self-Occupied (NAV = Nil)?",
+          opts: [
+            "All 3 have NAV = Nil",
+            "Max 2 houses as SOP (NAV = Nil); 3rd house is Deemed Let-Out (GAV = ER)",
+            "Only 1 house as SOP; other 2 Deemed Let-Out"
+          ],
+          ans: 1,
+          exp: "At most 2 houses can be treated as Self-Occupied (choose the 2 with highest ER!). Any 3rd+ self-occupied house is Deemed Let-Out (GAV = ER)!"
         }
       ],
       pyq: {
@@ -455,6 +523,38 @@ window.IT_DATA = {
           opts: ["₹1,10,000", "₹85,000", "₹1,15,000", "₹95,000"],
           ans: 1,
           exp: "Closing WDV = 10L + 2L + 5L − 6L = ₹11L. Building D (<180d): 5L × 5% = ₹25k. Remaining 6L × 10% = ₹60k. Total = ₹85,000!"
+        },
+        {
+          tag: "Subunit 1 · Provision vs Actual Bad Debts",
+          q: "Debited to P&L: Provision for Bad & Doubtful Debts ₹15,000 + Actual Bad Debts written off ₹12,000 + Diwali sweets for staff ₹5,000. Total Add-Back?",
+          hint: "Provisions/reserves are disallowed; actual bad debts written off and staff Diwali welfare are allowed!",
+          opts: ["₹32,000", "₹27,000", "₹15,000 (Provision only)", "₹12,000"],
+          ans: 2,
+          exp: "Only Provision for Bad Debts (₹15,000) is disallowed! Actual bad debts written off (₹12k) and staff Diwali welfare (₹5k) are allowed."
+        },
+        {
+          tag: "Subunit 2 · Relative Payment (Qualified vs Unqualified)",
+          q: "Debited to P&L: ₹1,80,000 salary to qualified brother (fair market value ₹1,20,000) + ₹50,000 salary to unqualified wife. Total Add-Back?",
+          hint: "For a qualified relative, add back ONLY the excessive portion over FMV; for an unqualified relative, add back the full unjustified amount!",
+          opts: ["₹2,30,000", "₹1,10,000 (₹60k excess + ₹50k unqualified)", "₹60,000", "₹50,000"],
+          ans: 1,
+          exp: "Qualified brother: excessive portion = ₹1,80,000 − ₹1,20,000 = ₹60,000. Unqualified wife = ₹50,000. Total Add-Back = ₹1,10,000!"
+        },
+        {
+          tag: "Subunit 1 · Proprietor Salary, Capital Int & Car Share",
+          q: "Debited to sole proprietor's P&L: Salary to Proprietor ₹1,20,000; Interest on Proprietor's Capital ₹30,000; Own LIC ₹50,000; Car expenses ₹30,000 (2/3rd business). Total Add-Back?",
+          hint: "Proprietor cannot pay salary/interest to himself; own LIC & personal 1/3rd car share are disallowed!",
+          opts: ["₹2,30,000", "₹2,10,000", "₹2,00,000", "₹90,000"],
+          ans: 1,
+          exp: "₹1,20,000 + ₹30,000 + ₹50,000 + ₹10,000 (1/3rd personal car) = ₹2,10,000 added back!"
+        },
+        {
+          tag: "Subunit 3 · Profession Car Dep & 50% Loan",
+          q: "Advocate's R&P A/c (2025 Q4 OR): Car expenses ₹2,00,000 (20% personal); Tax Dep on Car ₹20,000; Interest on House Construction Loan ₹2,40,000 (50% business, 50% self-occupied). Allowable PGBP Expenses?",
+          hint: "Apply 80% business use to BOTH car expenses AND car Tax Dep, plus 50% of the house loan interest!",
+          opts: ["₹3,00,000", "₹2,96,000 (₹1.6L + ₹16k + ₹1.2L)", "₹2,80,000", "₹4,16,000"],
+          ans: 1,
+          exp: "Car exp (80% = ₹1,60,000) + Car Tax Dep (80% = ₹16,000) + Business loan interest (50% = ₹1,20,000) = ₹2,96,000!"
         }
       ],
       pyq: {
@@ -609,6 +709,54 @@ window.IT_DATA = {
           opts: ["₹28,125", "₹12,500 (12.5% on excess ₹1,00,000)", "₹45,000", "Nil"],
           ans: 1,
           exp: "Taxable excess = ₹2,25,000 − ₹1,25,000 = ₹1,00,000 × 12.5% = ₹12,500!"
+        },
+        {
+          tag: "Subunit 1 · Grossing Up & Lottery Loss (2025 Q5b)",
+          q: "Mr. Aakash received: Camel Race winnings (net, 30% TDS) ₹35,000; Horse Race winnings (GROSS) ₹40,000; Bank Deposit interest (net, 10% TDS) ₹1,44,000; Lottery loss (₹16,000). Total IFOS?",
+          hint: "Gross up 35k (÷0.7) and 1.44L (÷0.9). Do NOT gross up 'GROSS' horse race. IGNORE lottery loss!",
+          opts: ["₹2,34,000", "₹2,50,000", "₹2,19,000", "₹2,67,143"],
+          ans: 1,
+          exp: "Camel Race (₹50,000) + Horse Race (₹40,000) + Bank Interest (₹1,60,000) = ₹2,50,000! (Lottery loss ₹16k ignored!)"
+        },
+        {
+          tag: "Subunit 2 · LTCL vs STCL Wall",
+          q: "Ms. R has Long-Term Capital Loss (LTCL) of ₹50,000 and Short-Term Capital Gain (STCG) of ₹90,000 (no LTCG). What is her taxable Capital Gain?",
+          hint: "Can LTCL be set off against STCG?",
+          opts: ["₹40,000", "₹90,000 (LTCL can ONLY be set off against LTCG!)", "Nil"],
+          ans: 1,
+          exp: "LTCL can ONLY be set off against LTCG (never STCG!) — so STCG ₹90,000 is fully taxable and LTCL ₹50,000 is carried forward 8 Tax Years."
+        },
+        {
+          tag: "Subunit 3 · Sec 123 LIC 10% & 2-Child Cap",
+          q: "Under Old Regime, Ms. Meera paid: Own PPF ₹80,000; Father's PPF ₹40,000; Own LIC ₹60,000 (Sum Assured ₹4,00,000); Tuition fees for 3 kids @ ₹20,000 each (₹60,000). Total Sec 123 deduction?",
+          hint: "Father's PPF = ₹0; LIC max 10% of Sum Assured (₹40k); Tuition max 2 kids (₹40k); overall cap ₹1.5L!",
+          opts: ["₹1,60,000", "₹1,50,000", "₹1,40,000", "₹1,20,000"],
+          ans: 1,
+          exp: "Own PPF (₹80k) + LIC (10% of 4L = ₹40k) + Tuition 2 kids (₹40k) = ₹1,60,000 → capped at ₹1,50,000!"
+        },
+        {
+          tag: "Subunit 3 · Donations (100% / 50% / Cash / Kind)",
+          q: "Under Old Regime, Ms. E donated: ₹40,000 cheque to Clean Ganga Fund; ₹20,000 UPI to PM Drought Relief Fund; ₹5,000 CASH to PMNRF; school bags worth ₹7,500 (in kind). Total donation deduction?",
+          hint: "Clean Ganga = 100%; PM Drought = 50%; Cash > ₹2,000 = ₹0; In-kind = ₹0!",
+          opts: ["₹72,500", "₹60,000", "₹50,000", "₹40,000"],
+          ans: 2,
+          exp: "Clean Ganga (₹40,000) + PM Drought 50% (₹10,000) + Cash >₹2k (₹0) + In-kind (₹0) = ₹50,000!"
+        },
+        {
+          tag: "Subunit 3 · Senior Interest & Severe Disability (2025 Q5 OR)",
+          q: "Mr. Rahul (age 62, severely disabled certified by AIIMS, Old Regime) earned ₹60,000 Bank FD interest and ₹30,000 Company Debenture interest. Combined Bank Interest + Disability deduction?",
+          hint: "Senior Bank Interest caps at ₹50,000 (debentures excluded!), plus Severe Disability flat ₹1,25,000!",
+          opts: ["₹1,85,000", "₹1,75,000 (₹50k + ₹1.25L)", "₹1,25,000", "₹1,35,000"],
+          ans: 1,
+          exp: "Senior citizen Bank FD interest = ₹50,000 (debentures excluded) + Severe Disability = ₹1,25,000 → ₹1,75,000!"
+        },
+        {
+          tag: "Subunit 4 · Old Regime Senior Slab + 4% Cess",
+          q: "Mr. Y (age 63, Senior Citizen, Old Regime) has Normal Taxable Income of ₹7,40,000 (no special income). What is his Total Tax Liability INCLUDING 4% Cess?",
+          hint: "Senior Citizen Old Slabs: 0–3L Nil, 3–5L @ 5% (₹10k), 5–7.4L @ 20% (₹48k), then add 4% Cess!",
+          opts: ["₹58,000", "₹60,320", "₹62,920", "₹60,500"],
+          ans: 1,
+          exp: "Slab tax = ₹0 + ₹10,000 + ₹48,000 = ₹58,000. Add 4% Cess (₹2,320) = ₹60,320!"
         }
       ],
       pyq: {
@@ -761,6 +909,54 @@ window.IT_DATA = {
           opts: ["₹2,00,000", "₹3,00,000", "Nil (1/2 of ₹12L = full ₹6L is exempt!)", "₹6,00,000"],
           ans: 2,
           exp: "100% Full Value = ₹6L ÷ 0.50 = ₹12L. No Gratuity → 1/2 of ₹12L = ₹6,00,000 exempt → Taxable = Nil!"
+        },
+        {
+          tag: "Subunit 1 · HRA Calculation (Non-Metro & Non-Ret DA)",
+          q: "Under Old Regime, an employee in Jaipur (40%) has Basic ₹6,00,000, DA ₹1,20,000 (NOT forming retirement), HRA ₹1,80,000, Rent paid ₹1,44,000. What is TAXABLE HRA?",
+          hint: "Ignore non-retirement DA! HRA-Salary = ₹6L. Exempt = Least of ₹1.8L, (1.44L − 60k = ₹84k), 40% of 6L (₹2.4L).",
+          opts: ["₹84,000", "₹96,000 (₹1,80,000 − ₹84,000)", "₹1,08,000", "Nil"],
+          ans: 1,
+          exp: "HRA-Salary = ₹6,00,000 (ignore non-retirement DA!). Exempt HRA = ₹1,44,000 − ₹60,000 = ₹84,000 → Taxable HRA = ₹1,80,000 − ₹84,000 = ₹96,000!"
+        },
+        {
+          tag: "Subunit 2 · Motor Car (Employee Pays Fuel, 2026 Rules)",
+          q: "Employer provides a 2.0L (2000cc) company car for mixed use (12 months), NO driver, where the EMPLOYEE pays fuel & maintenance. Taxable value under 2026 Rules?",
+          hint: "Under 2026 Rules, when EMPLOYEE pays fuel: ≤1.6L = ₹2,000/m; >1.6L = ₹3,000/m!",
+          opts: ["₹84,000", "₹36,000 (₹3,000 × 12)", "₹24,000", "₹10,800"],
+          ans: 1,
+          exp: "Employee pays fuel + >1.6L engine → ₹3,000/m × 12 = ₹36,000 under Income-tax Rules, 2026!"
+        },
+        {
+          tag: "Subunit 3 · RPF Contribution > 12% & Interest > 9.5%",
+          q: "RPF-Salary = ₹10,00,000. Employer contributes ₹1,50,000 to RPF; Interest credited = ₹24,000 @ 12% p.a. Total Taxable RPF Perquisite?",
+          hint: "Employer > 12% of ₹10L (₹1.2L) = ₹30k; Interest > 9.5% = (24,000 ÷ 12) × (12 − 9.5) = ₹5k!",
+          opts: ["₹30,000", "₹35,000 (₹30,000 + ₹5,000)", "₹54,000", "₹5,000"],
+          ans: 1,
+          exp: "Employer excess (₹1.5L − ₹1.2L = ₹30,000) + Interest excess (2,000 × 2.5 = ₹5,000) = ₹35,000!"
+        },
+        {
+          tag: "Subunit 3 · Asset Sale (10% SLM & Completed Years)",
+          q: "Employer bought a Sofa Set on 01/04/2023 for ₹50,000 and sold it to an employee on 15/03/2027 (3 years 11.5 months) for ₹25,000. Taxable perquisite?",
+          hint: "Ignore partial months (3 completed yrs ONLY!) and use 10% SLM for 'other assets'!",
+          opts: ["₹5,000", "₹10,000 (₹50k − 3×₹5k = ₹35k − ₹25k)", "₹11,450", "Nil"],
+          ans: 1,
+          exp: "3 completed years @ 10% SLM = ₹15,000 dep → Depreciated value = ₹35,000 − ₹25,000 sale price = ₹10,000!"
+        },
+        {
+          tag: "Subunit 4 · Gratuity NOT Covered under PGA, 1972",
+          q: "Private employee NOT covered under PGA, 1972 retires after 25 years 11 months. Avg 10-month Salary = ₹60,000. Gratuity received = ₹9,00,000. Taxable Gratuity?",
+          hint: "Non-PGA: IGNORE the 11 months (25 yrs!) and use 1/2 × Avg 10m Salary × Completed Years!",
+          opts: ["₹1,20,000", "₹1,50,000 (₹9,00,000 − ₹7,50,000)", "₹7,50,000", "Nil"],
+          ans: 1,
+          exp: "Non-PGA ignores fractions (25 yrs!). Exempt = Least of ₹9L, ₹20L, (1/2 × 60,000 × 25 = ₹7,50,000) → Taxable = ₹9L − ₹7.5L = ₹1,50,000!"
+        },
+        {
+          tag: "Subunit 4 · Leave Encashment (30-Day Cap & ₹25L Cap)",
+          q: "Private employee retires after 20 years 8 months (entitled to 40 days leave/yr; took 300 days). Avg 10m Salary = ₹50,000. Leave Salary received = ₹7,00,000. Taxable Leave Salary?",
+          hint: "Ignore 8m (20 yrs!), cap entitlement at 30 days/yr → Unavailed = (20×30) − 300 = 300 days = 10 months!",
+          opts: ["₹2,00,000 (₹7,00,000 − ₹5,00,000)", "Nil (exempt up to ₹25L)", "₹1,00,000", "₹5,00,000"],
+          ans: 0,
+          exp: "Completed yrs = 20; cap 30 days/yr → Unavailed = 600 − 300 = 300 days = 10m. Least of ₹7L, ₹25L, 10×50k (₹5L), 10×50k (₹5L) = ₹5L → Taxable = ₹2,00,000!"
         }
       ],
       pyq: {
@@ -908,6 +1104,38 @@ window.IT_DATA = {
           ],
           ans: 2,
           exp: "Grandfathering indexation choice applies ONLY to Long-Term Land/Building acquired BEFORE 23/07/2024 by a Resident Individual/HUF!"
+        },
+        {
+          tag: "Subunit 1 · Rural vs Urban Agri Land & Holding",
+          q: "Mr. C sold: Rural Agricultural Land in India (gain ₹30L), Listed Equity Shares held 14 months (gain ₹2L), and Unlisted Shares held 18 months (gain ₹1L). Taxable Gains?",
+          hint: "Rural Agri Land = Exempt; Listed Equity >12m = LTCG; Unlisted Shares ≤24m = STCG!",
+          opts: ["LTCG ₹32L; STCG ₹1L", "LTCG ₹2L; STCG ₹1L (Rural Agri Land exempt!)", "LTCG ₹3L; STCG Nil"],
+          ans: 1,
+          exp: "Rural Agri Land in India is NOT a capital asset (exempt!). Listed Equity (14m > 12m) = LTCG ₹2L; Unlisted Shares (18m ≤ 24m) = STCG ₹1L!"
+        },
+        {
+          tag: "Subunit 3 · House + ₹50L Bond Cap Combined",
+          q: "Mr. K sold a Long-Term House (LTCG = ₹70,00,000). Within 4 months, he bought 1 new Residential House for ₹15,00,000 AND NHAI 5-yr Bonds for ₹60,00,000. Taxable LTCG?",
+          hint: "Both exemptions can be claimed together, BUT NHAI Bonds are strictly capped at ₹50,00,000!",
+          opts: ["Nil", "₹5,00,000 (₹70L − ₹15L House − ₹50L Bond cap)", "₹10,00,000", "₹20,00,000"],
+          ans: 1,
+          exp: "New House exemption = ₹15L + NHAI Bonds capped at ₹50L = ₹65L total exemption → Taxable LTCG = ₹70L − ₹65L = ₹5,00,000!"
+        },
+        {
+          tag: "Subunit 3 · Urban Agri Land Exemption (STCG too!)",
+          q: "Mr. E sold Urban Agricultural Land (farmed for 4 yrs; held 18 months → STCG = ₹12,00,000) and bought new Agricultural Land within 1 year for ₹10,00,000. Taxable STCG?",
+          hint: "Urban Agri Land → New Agri Land exemption works for BOTH STCG and LTCG!",
+          opts: ["₹12,00,000 (no exemption on STCG)", "₹2,00,000 (₹10L exempt even for STCG!)", "Nil"],
+          ans: 1,
+          exp: "Urban Agri Land reinvestment exemption applies to BOTH STCG & LTCG! ₹12L − ₹10L = ₹2,00,000 taxable STCG."
+        },
+        {
+          tag: "Subunit 3 · 12.5% vs 20% Indexation Math",
+          q: "House bought May 2018 for ₹20L, sold Aug 2026 for ₹60L (CII 280 → 364). Bought ₹10L NHAI Bonds within 4 months. Lower Tax before Cess (Option 1: 12.5% vs Option 2: 20% indexed)?",
+          hint: "Subtract ₹10L Bonds FIRST! Option 1: (40L − 10L) × 12.5%; Option 2: (60L − 26L − 10L) × 20%!",
+          opts: ["₹3,75,000 (Option 1 wins!)", "₹4,80,000 (Option 2)", "₹5,00,000", "₹6,80,000"],
+          ans: 0,
+          exp: "Option 1: (40L − 10L Bonds) = ₹30L × 12.5% = ₹3,75,000! Option 2: ICOA = 20L × 364/280 = ₹26L → (34L − 10L Bonds) = ₹24L × 20% = ₹4,80,000. Option 1 wins!"
         }
       ],
       pyq: {
