@@ -957,6 +957,22 @@ window.IT_DATA = {
           opts: ["₹2,00,000 (₹7,00,000 − ₹5,00,000)", "Nil (exempt up to ₹25L)", "₹1,00,000", "₹5,00,000"],
           ans: 0,
           exp: "Completed yrs = 20; cap 30 days/yr → Unavailed = 600 − 300 = 300 days = 10m. Least of ₹7L, ₹25L, 10×50k (₹5L), 10×50k (₹5L) = ₹5L → Taxable = ₹2,00,000!"
+        },
+        {
+          tag: "Subunit 1 & 3 · Mid-Year Increment + Bills Reimbursed",
+          q: "Basic Salary is ₹55,000/m from 01/04 with a ₹10,000/m increment w.e.f. 01/11. Employer also reimbursed ₹15,500 of electricity bills (actual bill ₹18,500) and paid employee's ₹8,000 IT penalty. Total taxable from these 3 items?",
+          hint: "Basic = (55k × 7m Apr–Oct) + (65k × 5m Nov–Mar). For electricity, tax ONLY the amount reimbursed (₹15,500)!",
+          opts: ["₹7,36,500", "₹7,33,500 (₹7,10,000 + ₹15,500 + ₹8,000)", "₹7,25,500", "₹6,83,500"],
+          ans: 1,
+          exp: "Basic = (55,000 × 7) + (65,000 × 5) = ₹7,10,000. Electricity reimbursement = ₹15,500 (not ₹18,500!). IT penalty = ₹8,000. Total = ₹7,33,500!"
+        },
+        {
+          tag: "Subunit 4 · Commuted Pension (1/3rd WITH Gratuity) + 20% Drop",
+          q: "Private employee (WHO RECEIVES GRATUITY) retires on 01/12 with ₹40,000/m pension. On 01/02 he commutes 80% for ₹9,00,000 (so Feb–Mar monthly pension drops to 20%). Total Taxable Pension (Uncommuted + Commuted)?",
+          hint: "Uncommuted = (40k×2 Dec–Jan) + (8k×2 Feb–Mar) = ₹96k. Commuted = ₹9L − 1/3rd of (₹9L ÷ 0.80 = ₹11.25L)!",
+          opts: ["₹6,21,000 (₹96,000 + ₹5,25,000)", "₹5,25,000", "₹4,33,500", "₹6,85,000"],
+          ans: 0,
+          exp: "Uncommuted = ₹80k (Dec–Jan) + ₹16k (20% for Feb–Mar) = ₹96,000. Commuted = ₹9L − 1/3 of ₹11.25L (₹3.75L) = ₹5,25,000. Total = ₹6,21,000!"
         }
       ],
       pyq: {
